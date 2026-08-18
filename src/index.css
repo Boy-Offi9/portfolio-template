@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: 250 250 250;
+  --color-surface: 240 240 238;
+  --color-ink: 16 17 18;
+  --color-muted: 107 110 118;
+  --color-accent: 79 70 229; /* overridden at runtime from src/config/site.js */
+  --blob-opacity: 0.22;
+}
+
+[data-theme="dark"] {
+  --color-bg: 11 11 13;
+  --color-surface: 24 25 27;
+  --color-ink: 242 242 240;
+  --color-muted: 154 157 166;
+  --blob-opacity: 0.35;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: rgb(var(--color-accent));
+  color: rgb(var(--color-bg));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--color-accent));
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Glass ---------- */
+
+.glass {
+  background: rgb(var(--color-surface) / 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgb(var(--color-ink) / 0.08);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ---------- Liquid background blobs ---------- */
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, border-radius;
+}
+
+@keyframes float-a {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    border-radius: 46% 54% 62% 38% / 48% 42% 58% 52%;
+  }
+  33% {
+    transform: translate(6vw, 4vh) scale(1.08);
+    border-radius: 58% 42% 40% 60% / 55% 60% 40% 45%;
+  }
+  66% {
+    transform: translate(-4vw, 6vh) scale(0.95);
+    border-radius: 40% 60% 55% 45% / 40% 50% 50% 60%;
+  }
+}
+
+@keyframes float-b {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    border-radius: 55% 45% 48% 52% / 40% 55% 45% 60%;
+  }
+  40% {
+    transform: translate(-7vw, -5vh) scale(1.1);
+    border-radius: 42% 58% 60% 40% / 55% 45% 55% 45%;
+  }
+  70% {
+    transform: translate(5vw, -3vh) scale(0.92);
+    border-radius: 60% 40% 45% 55% / 45% 60% 40% 55%;
+  }
+}
+
+@keyframes float-c {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+  }
+  50% {
+    transform: translate(4vw, -6vh) scale(1.15);
+    border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+  }
+}
+
+.animate-float-a {
+  animation: float-a 24s ease-in-out infinite;
+}
+.animate-float-b {
+  animation: float-b 28s ease-in-out infinite;
+}
+.animate-float-c {
+  animation: float-c 20s ease-in-out infinite;
+}
+
+/* ---------- Avatar ring ---------- */
+
+@keyframes spin-ring {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-ring 7s linear infinite;
+}
+
+/* ---------- Dialog ---------- */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+}
