@@ -3,6 +3,7 @@
 A config-driven developer portfolio. Edit one file, get your own site — no
 component code required to personalize it.
 
+**[Live Demo](https://portfolio-template-rho-nine.vercel.app/)**
 
 ## Why this one
 
@@ -23,7 +24,7 @@ project panels, an animated liquid-blob background derived from your accent
 color, and scroll-reveal animations on every section — all of it respects
 `prefers-reduced-motion`.
 
-## Setup
+## Quick Start
 
 ```bash
 npm install
@@ -32,7 +33,7 @@ npm run dev
 
 Then open `src/config/site.js` and replace the example content with yours.
 
-Build for production:
+### Build for Production
 
 ```bash
 npm run build
@@ -129,7 +130,7 @@ signature layout choice — click a row to expand it. If you'd rather have a
 card grid, that's the one component to rewrite; everything else reads from
 the same `site.projects` array regardless of how you render it.
 
-### Contact dialog
+### Contact Dialog
 
 "Get in touch" (nav) and "Send a message" (footer) both open a glass modal
 (`src/components/ContactDialog.jsx`) instead of jumping straight to your
@@ -148,7 +149,7 @@ To add the dialog trigger anywhere else, wrap any label in it:
 <ContactDialog className="your-classes-here">Say hello</ContactDialog>
 ```
 
-## Structure
+## Project Structure
 
 ```
 public/
@@ -178,7 +179,7 @@ src/
   App.jsx                 applies accentColor as a CSS variable on load
 ```
 
-## Stack
+## Tech Stack
 
 Vite + React + Tailwind. No backend, no database, no build step beyond
 `vite build`.
