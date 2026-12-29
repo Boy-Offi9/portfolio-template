@@ -24,8 +24,10 @@ export default function ProjectsIndex() {
   function toggle(slug) {
     setOpenSlug((current) => {
       const next = current === slug ? null : slug;
+      // pushState, not replaceState, so the browser's back button really
+      // closes an opened project; popstate drives the hashchange listener.
       const hash = next ? `#${next}` : `${location.pathname}${location.search}`;
-      history.replaceState(null, "", hash);
+      history.pushState(null, "", hash);
       return next;
     });
   }
