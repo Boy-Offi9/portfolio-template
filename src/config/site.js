@@ -15,6 +15,12 @@ export const site = {
   // og:url social tag. Leave it empty if you do not know yet.
   siteUrl: "",
 
+  // Festival effects: snow at Christmas, confetti at New Year, embers at
+  // Halloween, hearts on Valentine's Day — picked automatically from the
+  // date. "off" disables them; or force one year-round with its id:
+  // "christmas" | "newyear" | "halloween" | "valentines".
+  seasonalEffects: "auto",
+
   // Your photo — a local path under public/assets/avatar/ (e.g.
   // "/assets/avatar/me.jpg") or a full image URL both work. Leave it an
   // empty string for a generated initials avatar — no asset required.

@@ -24,6 +24,17 @@ project panels, an animated liquid-blob background derived from your accent
 color, and scroll-reveal animations on every section — all of it respects
 `prefers-reduced-motion`.
 
+## Start Your Own
+
+Scaffold a copy with your identity already stamped in, no prompts:
+
+```bash
+npm run create -- my-portfolio "Your Name" "Your Role"
+```
+
+The script copies the project (minus git and build artifacts), writes your
+name and role into `site.js`, and inits a fresh git repo.
+
 ## Quick Start
 
 ```bash
@@ -139,6 +150,16 @@ The site has a print stylesheet: nav, background blobs and animations drop
 out, every project panel expands regardless of what was open on screen, and
 the palette forces light for paper. Printing or saving as PDF gives recruiters
 a complete one-page-per-section document straight from the browser.
+
+### Festival Effects
+
+A full-screen canvas layer turns on by itself around the calendar: snow at
+Christmas (Dec 15 to Jan 5), confetti at New Year, embers at Halloween,
+hearts on Valentine's Day. `site.seasonalEffects` controls it — `"auto"`
+follows the calendar, `"off"` disables it, or force one year-round with its
+id (`"christmas"`, `"newyear"`, `"halloween"`, `"valentines"`) for previews.
+Effects skip entirely under `prefers-reduced-motion`, and New Year outranks
+the tail of the Christmas window on Dec 31 and Jan 1.
 
 ### Theme
 

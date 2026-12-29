@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { site } from "./config/site.js";
 import LiquidBackground from "./components/LiquidBackground.jsx";
+import SeasonalEffects from "./components/SeasonalEffects.jsx";
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
 import ProjectsIndex from "./components/ProjectsIndex.jsx";
@@ -16,6 +17,7 @@ export default function App() {
   return (
     <div className="font-sans">
       <LiquidBackground />
+      <SeasonalEffects />
       <Nav />
       <Hero />
       <ProjectsIndex />
