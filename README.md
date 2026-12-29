@@ -115,6 +115,16 @@ path, a full URL, or leave it `""` for a generated initials avatar. See
 [`public/assets/README.md`](./public/assets/README.md) for folder
 conventions and recommended image sizes.
 
+### Social Preview
+
+When someone shares your link, the chat app or social site shows a card built
+from Open Graph meta tags. Those tags are generated at build time from your
+`site.js` (name, role, tagline, avatar), by the small `socialMeta` plugin in
+`vite.config.js` — so editing your config updates the card too. Set `siteUrl`
+in `site.js` to your live address and the `og:url` tag fills in. Build-time is
+the only place this works: social crawlers don't run JavaScript, so runtime
+`document.title` alone never reaches them.
+
 ### Theme
 
 The toggle in the nav switches `data-theme` on `<html>` between `light` and

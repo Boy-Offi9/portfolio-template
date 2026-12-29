@@ -11,6 +11,10 @@ export const site = {
   location: "Remote",
   availability: "Open to new projects",
 
+  // Where this portfolio is hosted (e.g. "https://you.dev"). Used for the
+  // og:url social tag. Leave it empty if you do not know yet.
+  siteUrl: "",
+
   // Your photo — a local path under public/assets/avatar/ (e.g.
   // "/assets/avatar/me.jpg") or a full image URL both work. Leave it an
   // empty string for a generated initials avatar — no asset required.
