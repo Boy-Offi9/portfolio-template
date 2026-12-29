@@ -2,7 +2,7 @@ export default function LiquidBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 -z-10 overflow-hidden opacity-[var(--blob-opacity)] transition-opacity duration-500"
+      className="liquid-bg fixed inset-0 -z-10 overflow-hidden opacity-[var(--blob-opacity)] transition-opacity duration-500"
       style={{ filter: "url(#goo)" }}
     >
       <div

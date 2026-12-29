@@ -151,3 +151,34 @@ body {
     transform: scale(0.96) translateY(4px);
   }
 }
+
+/* Print: the recruiter view. Nav, background and interactions go; every
+   project expands; everything lands on paper in the light palette. */
+@media print {
+  :root {
+    --color-bg: 255 255 255;
+    --color-surface: 245 245 245;
+    --blob-opacity: 0;
+  }
+
+  nav,
+  .liquid-bg {
+    display: none !important;
+  }
+
+  /* Expand every project panel and drop the reveal animations, so a print
+     shows the full content even for rows that were never opened on screen. */
+  .grid-rows-\[0fr\] {
+    grid-template-rows: 1fr !important;
+    opacity: 1 !important;
+  }
+
+  .transition-all,
+  .transition-transform {
+    transition: none !important;
+  }
+
+  section {
+    break-inside: avoid-page;
+  }
+}

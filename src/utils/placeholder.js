@@ -22,3 +22,11 @@ export function hueOffset(text) {
 export function hasValue(str) {
   return typeof str === "string" && str.trim().length > 0;
 }
+
+// URL-safe slug for shareable project deep links: "#about-the-name".
+export function slugify(text) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}

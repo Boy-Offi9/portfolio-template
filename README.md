@@ -125,6 +125,21 @@ in `site.js` to your live address and the `og:url` tag fills in. Build-time is
 the only place this works: social crawlers don't run JavaScript, so runtime
 `document.title` alone never reaches them.
 
+### Shareable Projects
+
+Every project row has a "Copy link" button (or the native share sheet on
+mobile) that hands out a URL like `yoursite.com/#project-slug`. Opening that
+link scrolls to the project with its panel expanded; only one project is open
+at a time, and the browser's back button closes it. Slugs come from the
+project title, so they follow your config.
+
+### Print
+
+The site has a print stylesheet: nav, background blobs and animations drop
+out, every project panel expands regardless of what was open on screen, and
+the palette forces light for paper. Printing or saving as PDF gives recruiters
+a complete one-page-per-section document straight from the browser.
+
 ### Theme
 
 The toggle in the nav switches `data-theme` on `<html>` between `light` and
