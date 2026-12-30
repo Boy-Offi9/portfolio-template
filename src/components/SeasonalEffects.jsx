@@ -19,10 +19,20 @@ const EFFECTS = {
     draw: (ctx, p) => {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+      ctx.fillStyle = p.color;
       ctx.fill();
     },
+    // White flakes vanish on the light palette's near-white background, so
+    // the color follows the active theme — slate in light, white in dark.
+    // Re-read per frame so the theme toggle recolors without a remount.
     init: (w) => ({ speed: 0.5 + Math.random() * 1.2, size: 1 + Math.random() * 2.2, alpha: 0.35 + Math.random() * 0.45 }),
+    color: (p) => {
+      const dark = document.documentElement.dataset.theme === "dark";
+      const alpha = dark ? p.alpha : Math.min(0.85, p.alpha + 0.2);
+      return dark
+        ? `rgba(255, 255, 255, ${alpha})`
+        : `rgba(90, 100, 120, ${alpha})`;
+    },
   },
   confetti: {
     count: 70,
@@ -117,8 +127,10 @@ export default function SeasonalEffects() {
     function tick() {
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < particles.length; i++) {
-        particles[i] = { ...particles[i], ...spec.step(particles[i], width, height) };
-        spec.draw(ctx, particles[i]);
+        const particle = { ...particles[i], ...spec.step(particles[i], width, height) };
+        if (spec.color) particle.color = spec.color(particle);
+        particles[i] = particle;
+        spec.draw(ctx, particle);
       }
       frame = requestAnimationFrame(tick);
     }
